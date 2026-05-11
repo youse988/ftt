@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FootBall Shop - تيشيرتات MCA الأصلية</title>
+    <meta name="description"
+        content="تسوق أفضل قمصان كرة القدم لنادي مولودية الجزائر (MCA). جودة عالية، تصاميم مميزة وتوصيل سريع لجميع الولايات.">
+    <meta name="keywords" content="MCA, قمصان رياضية, تيشيرت, الجزائر, كرة القدم, مولودية الجزائر">
+    <meta property="og:title" content="FootBall Shop - تيشيرتات MCA الأصلية">
+    <meta property="og:description"
+        content="تسوق أفضل قمصان كرة القدم لنادي مولودية الجزائر (MCA).">
+    <meta property="og:type" content="website">
+    <!-- Include Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://api.web3forms.com">
+    
+    <!-- Preload Critical Assets -->
+    <link rel="preload" href="IMG/t%20shirt%20mca%20face.png" as="image">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" as="style">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Web3Forms: pas besoin de SDK, on utilise fetch() -->
+</head>
+
+<body class="theme-mca" id="app-body">
+    <!-- Overlay for transition -->
+    <div class="bg-overlay" id="bg-overlay"></div>
+
+    <header class="glass-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="IMG/image.png" alt="FootBall Shop" id="nav-logo" decoding="async">
+                <span></span>
+            </div>
+            <button id="lang-toggle" class="lang-btn" aria-label="تغيير اللغة" data-lang="ar">FR</button>
+
+            <!-- Hamburger menu button -->
+            <button class="menu-toggle" id="mobile-menu" aria-label="فتح القائمة">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul class="nav-links" id="nav-menu">
+                    <li><a href="#" class="active" id="link-accueil" data-i18n="nav_home">الرئيسية</a></li>
+                    <li><a href="#" id="link-contact" data-i18n="nav_contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="limited-stock-ticker" role="status" aria-live="polite">
+        <span class="ticker-badge">
+            <i class="fas fa-bolt" aria-hidden="true"></i>
+            <span data-i18n="ticker_special">عرض خاص</span>
+        </span>
+        <div class="ticker-track">
+            <span data-i18n="ticker_text">كميات محدودة • التوصيل سريع • اطلب الآن قبل نفاد المخزون • كميات محدودة • </span>
+            <span aria-hidden="true" data-i18n="ticker_text">كميات محدودة • التوصيل سريع • اطلب الآن قبل نفاد المخزون • كميات محدودة • </span>
+        </div>
+    </div>
+
+    <main class="main-container">
+        <!-- Accueil Section -->
+        <section id="accueil-section" class="page-section active-section fade-in">
+            <div class="product-showcase">
+
+                <div class="product-gallery glass-panel">
+                    <div class="dtf-toggle-container">
+                        <div class="dtf-toggle">
+                            <input type="radio" id="dtf-1" name="dtf" value="normal" checked>
+                            <label for="dtf-1" data-i18n="dtf_1">الخيار 1</label>
+                            <input type="radio" id="dtf-2" name="dtf" value="dtf">
+                            <label for="dtf-2" data-i18n="dtf_2">الخيار 2 (DTF)</label>
+                        </div>
+                    </div>
+                    <div class="main-image-container">
+                        <img src="IMG/t%20shirt%20mca%20face.png" alt="MCA T-Shirt" id="main-product-image" class="zoom-effect" fetchpriority="high" decoding="sync">
+                    </div>
+                    <div class="thumbnail-selector" style="display: none;">
+                        <button class="thumb-btn active" data-theme="mca" data-front-img="IMG/t%20shirt%20mca%20face.png"
+                            data-back-img="IMG/t%20shirt%20mca%20dos%20.png" data-front-dtf="IMG/t%20shirt%20mca%20face.png"
+                            data-back-dtf="IMG/t%20shirt%20mca%20dos%20DTF.png">
+                            <span class="color-swatch mca-swatch"></span>
+                            <span data-i18n="color_mca">MCA (أخضر)</span>
+                        </button>
+                    </div>
+                    <div class="view-toggle-container">
+                        <button class="rotate-btn" id="rotate-view-btn" type="button">
+                            <i class="fas fa-rotate"></i>
+                            <span data-i18n="btn_rotate_back">عرض الخلف</span>
+                        </button>
+                    </div>
+
+                        <div class="product-info-text">
+                            <h1 id="product-title" data-i18n="product_title">تيشيرت MCA فاخر</h1>
+                            <p class="price">3000.00 DZD</p>
+                        </div>
+                </div>
+
+                <div class="order-form-container glass-panel">
+                    <h2 data-i18n="order_title">إتمام الطلب</h2>
+                    <form id="order-form">
+                        <!-- Web3Forms Access Key (remplacez par votre clé) -->
+                        <input type="hidden" name="access_key" id="w3f-access-key"
+                            value="1b7e3c08-ae0c-4a2d-bae8-5ebe5f105c23">
+                        <input type="hidden" name="subject" value="🛒 Nouvelle commande - Football Shop">
+                        <input type="hidden" name="from_name" value="Football Shop MCA">
+                        <div class="form-group">
+                            <label data-i18n="label_variant">اختر النسخة</label>
+                            <div class="input-icon">
+                                <i class="fas fa-tshirt"></i>
+                                <select id="variant-select" disabled>
+                                    <option value="MCA" data-i18n="color_mca">MCA (أخضر)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="label_sizes_quantities">الكميات حسب المقاس *</label>
+                            <div class="sizes-grid">
+                                <div class="size-item">
+                                    <label data-i18n="size_s_label">S</label>
+                                    <div class="qty-controls">
+                                        <button type="button" class="qty-btn minus"><i class="fas fa-minus"></i></button>
+                                        <input type="number" class="size-qty" data-size="S" min="0" max="20" value="0" readonly>
+                                        <button type="button" class="qty-btn plus"><i class="fas fa-plus"></i></button>
+                                    </div>
+                                </div>
+                                <div class="size-item">
+                                    <label data-i18n="size_m_label">M</label>
+                                    <div class="qty-controls">
+                                        <button type="button" class="qty-btn minus"><i class="fas fa-minus"></i></button>
+                                        <input type="number" class="size-qty" data-size="M" min="0" max="20" value="0" readonly>
+                                        <button type="button" class="qty-btn plus"><i class="fas fa-plus"></i></button>
+                                    </div>
+                                </div>
+                                <div class="size-item">
+                                    <label data-i18n="size_l_label">L</label>
+                                    <div class="qty-controls">
+                                        <button type="button" class="qty-btn minus"><i class="fas fa-minus"></i></button>
+                                        <input type="number" class="size-qty" data-size="L" min="0" max="20" value="0" readonly>
+                                        <button type="button" class="qty-btn plus"><i class="fas fa-plus"></i></button>
+                                    </div>
+                                </div>
+                                <div class="size-item">
+                                    <label data-i18n="size_xl_label">XL</label>
+                                    <div class="qty-controls">
+                                        <button type="button" class="qty-btn minus"><i class="fas fa-minus"></i></button>
+                                        <input type="number" class="size-qty" data-size="XL" min="0" max="20" value="0" readonly>
+                                        <button type="button" class="qty-btn plus"><i class="fas fa-plus"></i></button>
+                                    </div>
+                                </div>
+                                <div class="size-item">
+                                    <label data-i18n="size_xxl_label">XXL</label>
+                                    <div class="qty-controls">
+                                        <button type="button" class="qty-btn minus"><i class="fas fa-minus"></i></button>
+                                        <input type="number" class="size-qty" data-size="XXL" min="0" max="20" value="0" readonly>
+                                        <button type="button" class="qty-btn plus"><i class="fas fa-plus"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="label_name">الاسم الكامل *</label>
+                            <div class="input-icon">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="customer-name" data-i18n-placeholder="name_placeholder" placeholder="ادخل الاسم الكامل" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="label_phone">رقم الهاتف *</label>
+                            <div class="input-icon">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" id="customer-phone" data-i18n-placeholder="phone_placeholder" placeholder="مثال: 0555..." pattern="[0-9]{10}" maxlength="10" minlength="10" title="يرجى إدخال رقم هاتف متكون من 10 أرقام" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="label_wilaya">الولاية *</label>
+                            <div class="input-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <select id="wilaya-select" required>
+                                    <option value="" data-i18n="wilaya_placeholder">اختر ولايتك</option>
+                                    <!-- Populated by JS -->
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="label_delivery_method">طريقة التوصيل *</label>
+                            <div class="delivery-options">
+                                <input type="radio" id="method-home" name="delivery_method" value="home" checked>
+                                <label for="method-home" class="delivery-label">
+                                    <i class="fas fa-home"></i>
+                                    <span data-i18n="delivery_home">إلى المنزل</span>
+                                </label>
+                                <input type="radio" id="method-office" name="delivery_method" value="office">
+                                <label for="method-office" class="delivery-label">
+                                    <i class="fas fa-building"></i>
+                                    <span data-i18n="delivery_office">إلى المكتب</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label data-i18n="label_commune">البلدية *</label>
+                            <div class="input-icon">
+                                <i class="fas fa-building"></i>
+                                <input type="text" id="customer-commune" data-i18n-placeholder="commune_placeholder" placeholder="ادخل البلدية" required>
+                            </div>
+                        </div>
+
+                        <div class="order-summary">
+                            <div class="summary-line">
+                                <span><i class="fas fa-shopping-cart"></i> <span data-i18n="subtotal">المجموع الفرعي</span></span>
+                                <span id="subtotal-price">3000.00 DZD</span>
+                            </div>
+                            <div class="summary-line">
+                                <span><i class="fas fa-truck"></i> <span data-i18n="delivery">التوصيل</span></span>
+                                <span id="delivery-price">---</span>
+                            </div>
+                            <div class="summary-line total-line">
+                                <span><i class="fas fa-calculator"></i> <span data-i18n="total">المجموع</span></span>
+                                <span class="total-price" id="total-price">3000.00 DZD</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="submit-btn" id="submit-order-btn">
+                            <i class="fas fa-lock"></i> <span data-i18n="btn_submit">تأكيد الطلب</span>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact-section" class="page-section hidden-section">
+            <div class="contact-container glass-panel fade-in">
+                <h2 data-i18n="contact_title">ابق على تواصل</h2>
+                <p data-i18n="contact_desc">تابعنا على منصات التواصل الاجتماعي لاكتشاف جديدنا.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/football___shop_?igsh=azY3OXBkNTlnMmdt" target="_blank"
+                        class="social-btn instagram">
+                        <i class="fab fa-instagram"></i>
+                        <span>انستغرام</span>
+                    </a>
+                    <a href="https://wa.me/+213 542 27 23 10" target="_blank" class="social-btn whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>واتساب</span>
+                    </a>
+                    <a href="https://www.facebook.com/share/1HgPUgGKEK/?mibextid=wwXIfr" target="_blank"
+                        class="social-btn facebook">
+                        <i class="fab fa-facebook-f"></i>
+                        <span>فيسبوك</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Toast Notification -->
+        <div id="toast-notification" class="toast" role="alert" aria-live="polite"></div>
+    </main>
+
+    <script src="script.js" defer></script>
+</body>
+
+</html>
